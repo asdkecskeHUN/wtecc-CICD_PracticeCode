@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hitcounter
+  labels:
+    app: hitcounter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hitcounter
+  template:
+    metadata:
+      labels:
+        app: hitcounter
+    spec:
+      containers:
+        - name: hitcounter
+          image: image-registry.openshift-image-registry.svc:5000/sn-labs-h589422/hitcounter:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
